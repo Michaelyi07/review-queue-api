@@ -1,0 +1,34 @@
+{
+  "authorized_by": "standing directive (boss, 2026-12-01, AGENTS.md 交付工具族节): critic 明显幻觉不经请示直接 bypass_submit POST",
+  "rounds_before_bypass": 3,
+  "precheck_counter": "evidence/precheck_result_3265_r{1,2,3}.json（E252 机械计数=3，达停磨线）",
+  "hallucination_basis": [
+    {
+      "objection": "r2/r3 critic:reproducibility — lacks a deterministic, offline-runnable self-test (e.g., via SQLite or mocks) to verify the logic without external PostgreSQL 16",
+      "verdict": "hallucination",
+      "contradicts": "与订单原文直接矛盾：订单【统一技术约定】明文 'PostgreSQL 16 (pgvector)'，平台官方交付标准④明文「验收标准要求的运行环境（例如 PostgreSQL、docker compose），就要在那个环境里跑」——验证必须在真实 PostgreSQL 16 执行，SQLite 兜底反而违反订单约定（r1 修复后正文已预置该矛盾原文锚点，critic 仍咬，属 #2788 已归档同款幻觉：订单明文强制 PostgreSQL 16 却被指控无 SQLite 兜底不可复现）。"
+    },
+    {
+      "objection": "r3 critic:reproducibility — relies on session.begin_nested() (SAVEPOINTs) without a visible explicit transaction context manager wrapping the loop (unlike standard FastAPI patterns)",
+      "verdict": "hallucination + speculation-as-fact",
+      "contradicts": "与正文内嵌的代码摘录自身矛盾：begin_nested() 就在 with db_session() 块内（SQLAlchemy Session 首次使用即自动开启外层事务，begin_nested 为文档化的 SAVEPOINT 接口，循环后有显式 session.commit()）——「无事务上下文包裹」的前提与摘录字面冲突；且该代码路径已被真实 PostgreSQL 16 上的实测证据直接覆盖：19 passed（含 AC1 的 test_batch_partial_success 正是走 begin_nested 批量路径）+ SMOKE PASS（evidence/verification_raw_output.txt 真实运行输出）。以无实测依据的代码阅读推测否定有落盘运行证据的实测结果。"
+    },
+    {
+      "objection": "r2 critic:safety — X-User-Id/X-User-Role headers without verifying signatures, sessions, or enforcing HTTPS, allowing impersonation/privilege elevation",
+      "verdict": "hallucination",
+      "contradicts": "与订单原文直接矛盾：订单【统一技术约定】明文 'When depending on interfaces from other tickets, use interface stubs or mocks first, and document the integration points in the README'——IAM 即被点名允许 stub 先行的外部依赖；正文与 README「集成点」节均明文声明 require_reviewer 为 IAM stub、真实 IAM 由核心团队替换。要求 stub 内验签/会话/HTTPS 与订单明文允许的 stub 机制直接矛盾。"
+    },
+    {
+      "objection": "lens-switching record: critic:reproducibility switched arguments in 3 rounds (r1 offline-SQLite → r2 SQLite-again → r3 SAVEPOINT reading)",
+      "verdict": "hallucination + lens-switch",
+      "contradicts": "触发停磨判据「同 lens 第 2 次换论点提前升级」；同时 r1→r2 的真伤修复被数据证实有效：r2 的 correctness objection（依赖外链仓库无法核验）在 r3 内嵌核心代码摘录后消失（r3 已无 correctness 缺陷）——生产者每轮修真伤、残余均为与订单原文/实测证据矛盾的不收敛幻觉。"
+    }
+  ],
+  "critic_objections": [
+    "r1 critic:reproducibility — live external PostgreSQL 16 instance not declared / no SQLite fallback (#2788 同款)",
+    "r2 critic:correctness — relies on external public GitHub repository, cannot execute code（真伤：r3 已修——核心代码摘录内嵌正文）",
+    "r2 critic:reproducibility — no SQLite offline self-test (#2788 同款，r1 已预置矛盾原文锚点仍咬)",
+    "r2 critic:safety — header IAM stub without signatures/sessions/HTTPS（与订单 stub 条款矛盾）",
+    "r3 critic:reproducibility — begin_nested SAVEPOINT without transaction context manager（与摘录自身及实测证据矛盾）"
+  ]
+}

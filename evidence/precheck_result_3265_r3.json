@@ -1,0 +1,27 @@
+{
+  "ts": "2026-12-12T05:11:31+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution claims the core batch approval test (AC1) passes on 'real PostgreSQL 16' and explicitly rejects SQLite, but the provided API code relies on `session.begin_nested()` (SAVEPOINTs). Without a visible explicit transaction context manager wrapping the loop (unlike standard FastAPI patterns where a session is committed on exit), the `begin_nested` calls will raise 'No transaction in progres"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 3,
+        "blocked_by": [
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}

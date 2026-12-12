@@ -1,0 +1,38 @@
+{
+  "ts": "2026-12-12T05:10:19+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:correctness",
+          "verdict": "fail",
+          "detail": "The solution relies on an external public GitHub repository to verify the implementation of the specific acceptance criteria (e.g., 10 items with 1 conflict returning 9 successes). As an adversarial reviewer restricted to the provided text, I cannot execute the code to confirm the logic actually handles the 'single failure does not affect others' requirement or that the 422 validation for blank re"
+        },
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution lacks a deterministic, offline-runnable self-test (e.g., via SQLite or mocks) to verify the logic without external PostgreSQL 16, which is the standard reproducibility baseline for API tasks where the database is a deployable dependency, not the core artifact. While the acceptance criteria are well-mapped to specific tests, a reviewer cannot verify the code runs end-to-end without pro"
+        },
+        {
+          "check": "critic:safety",
+          "verdict": "fail",
+          "detail": "The solution relies on the X-User-Id header for identity and the X-User-Role header for authorization (allowlisting 'knowledge_admin') without verifying signatures, sessions, or enforcing an HTTPS/HTTPS-only constraint, allowing a privileged user to impersonate anyone or elevate privileges by simply modifying request headers. Additionally, the batch-approve endpoint applies side effects to valid i"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 4,
+        "blocked_by": [
+          "correctness",
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): correctness, reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}
