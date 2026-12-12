@@ -1,5 +1,7 @@
 # Taxonomy Review Queue API — 复核队列接口
 
+Repository: https://github.com/Michaelyi07/review-queue-api（公开仓库，匿名可取回；commit hash 见交付正文）。
+
 会员空间平台（虚构项目背景）词库标签复核队列：列表（过滤+分页）、单条通过与驳回（reason 必填）、批量通过（≤50/次、逐条校验逐条返回、单条失败不影响其他）。
 
 > 全部测试数据虚构，无真实个人/企业信息；交付内容不含客户名。

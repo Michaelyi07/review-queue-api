@@ -127,7 +127,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
     ) -> dict:
         """List proposals. Filters are equality matches; unknown filter values
         yield empty result sets (not errors). Stable ordering: created_at DESC,
-        id ASC tiebreak, so pagination is deterministic under inserts."""
+        id ASC tiebreak, so pagination is deterministic under inserts.
+
+        Read-only listing is intentionally unauthenticated in this ticket (the
+        order scopes review *actions* — approve/reject — behind the reviewer
+        gate); the core team may wrap this route with the real IAM dependency.
+        """
         with db_session() as session:
             stmt = select(TaxonomyProposal).where(TaxonomyProposal.deleted_at.is_(None))
             if dict_code is not None:
