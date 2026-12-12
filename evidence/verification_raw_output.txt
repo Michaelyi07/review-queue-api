@@ -1,0 +1,70 @@
+=== env ===
+python 3.13.14
+os Windows-10-10.0.19045-SP0
+fastapi 0.168.0
+sqlalchemy 2.0.59
+alembic 1.20.1
+psycopg2 2.9.13 (dt dec pq3 ext lo64)
+pytest 9.2.0
+httpx 0.29.0
+uvicorn 0.56.0
+
+=== pytest -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\tmp\delivery-venvs\3265\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\3265_review_queue_api
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/test_batch.py::test_batch_partial_success PASSED                   [  5%]
+tests/test_batch.py::test_single_approve_conflict_returns_409 PASSED     [ 10%]
+tests/test_gates.py::test_batch_over_50_items_422_before_processing PASSED [ 15%]
+tests/test_gates.py::test_batch_exactly_50_ok PASSED                     [ 21%]
+tests/test_gates.py::test_batch_dedup_with_warning PASSED                [ 26%]
+tests/test_gates.py::test_batch_single_failure_does_not_affect_others PASSED [ 31%]
+tests/test_gates.py::test_single_approve_and_already_reviewed PASSED     [ 36%]
+tests/test_gates.py::test_review_requires_reviewer_role PASSED           [ 42%]
+tests/test_gates.py::test_migration_schema_convention_columns PASSED     [ 47%]
+tests/test_gates.py::test_openapi_documents_four_endpoints PASSED        [ 52%]
+tests/test_list.py::test_filter_each_dimension_alone PASSED              [ 57%]
+tests/test_list.py::test_filter_combined PASSED                          [ 63%]
+tests/test_list.py::test_unknown_filter_value_returns_empty_set_not_error PASSED [ 68%]
+tests/test_list.py::test_pagination_boundaries_and_stability PASSED      [ 73%]
+tests/test_list.py::test_pagination_respects_filters PASSED              [ 78%]
+tests/test_reject.py::test_reject_missing_reason_422 PASSED              [ 84%]
+tests/test_reject.py::test_reject_blank_reason_422 PASSED                [ 89%]
+tests/test_reject.py::test_reject_valid_reason_200_and_stored_verbatim PASSED [ 94%]
+tests/test_reject.py::test_reject_missing_reason_422_and_no_state_change PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\tmp\delivery-venvs\3265\Lib\site-packages\fastapi\testclient.py:1
+  D:\tmp\delivery-venvs\3265\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 19 passed, 1 warning in 15.17s ========================
+
+=== smoke_check (uvicorn live boot) ===
+GET /api/taxonomy/proposals?dict_code=industry&status=pending_review&page_size=5 -> 200
+  body.total=10 items=5
+POST .../59d54d15-1cb5-464e-8107-49f54936b003/approve -> 200 {'ok': True, 'id': '59d54d15-1cb5-464e-8107-49f54936b003', 'status': 'approved'}
+POST .../4c3abb10-d098-401d-8490-62b664b7c6a3/reject (no reason) -> 422
+POST .../4c3abb10-d098-401d-8490-62b664b7c6a3/reject (with reason) -> 200 {'ok': True, 'id': '4c3abb10-d098-401d-8490-62b664b7c6a3', 'status': 'rejected'}
+POST /api/taxonomy/proposals/batch-approve (8 items) -> 200
+  60d003e8... ok=True
+  763c05c4... ok=True
+  a53c2eaf... ok=True
+  0089fa64... ok=True
+  e6e6aa45... ok=True
+  66f95895... ok=True
+  d9c6cde0... ok=True
+  00cf5e9c... ok=False error=term conflict: term 'dup-term' already approved in dictionary 'industry'
+  summary: ok=7 failed=1
+SMOKE PASS
+
+[stderr]
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_review_queue, create taxonomy_proposal
