@@ -13,7 +13,7 @@ uvicorn 0.56.0
 ============================= test session starts =============================
 platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\tmp\delivery-venvs\3265\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\3265_review_queue_api
+rootdir: <repo-root>
 configfile: pytest.ini
 plugins: anyio-4.16.0
 collecting ... collected 19 items
