@@ -1,0 +1,27 @@
+{
+  "ts": "2026-12-12T05:08:41+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution relies on a live external PostgreSQL 16 instance (127.0.0.1:5433) and a specific local environment (Windows, Python 3.13.14) not declared in the deliverable's requirements (Python 3.11+, generic PG16), and lacks a deterministic, offline-runnable example or self-test (e.g., SQLite fallback) to verify the core logic paths without external infrastructure."
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 2,
+        "blocked_by": [
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}

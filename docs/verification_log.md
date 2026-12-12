@@ -8,7 +8,7 @@
 |---|---|
 | OS | Windows-10-10.0.19045-SP0 |
 | Python | 3.13.14（独立 venv） |
-| PostgreSQL | 16（127.0.0.1:5433，本机 EDB binaries 实例） |
+| PostgreSQL | 16（当次运行实例 127.0.0.1:5433；实例地址经 TEST_DATABASE_URL/DATABASE_URL 环境变量提供，任意 PG16 地址可复现） |
 | fastapi | 0.168.0 |
 | sqlalchemy | 2.0.59 |
 | alembic | 1.20.1 |
@@ -76,4 +76,4 @@ SMOKE PASS
 - 批量逐条 SAVEPOINT：单条失败（不存在/已处理/应用冲突）不影响其他条目（test_batch_single_failure_does_not_affect_others）。
 - 请求内重复 id：只处理一次并出 warnings（test_batch_dedup_with_warning）。
 - RBAC：IAM stub（X-User-Id/X-User-Role），无身份/角色不符 → 403（test_review_requires_reviewer_role）。
-- 验证与重建依赖边界：pytest 与 smoke 只需仓库文件 + requirements.txt 依赖 + 一个可连接的 PostgreSQL 16 实例（连接串全部来自环境变量 TEST_DATABASE_URL / DATABASE_URL，默认本地 5433）；无其他系统级依赖。
+- 验证与重建依赖边界：pytest 与 smoke 只需仓库文件 + requirements.txt 依赖 + 任一可连接的 PostgreSQL 16 实例（连接串全部来自环境变量 TEST_DATABASE_URL / DATABASE_URL；127.0.0.1:5433 仅为当次运行实例地址的披露，非硬编码依赖）。订单【统一技术约定】明文 PostgreSQL 16，验证必须在该环境真实执行（平台交付标准④）；本单不使用 SQLite 兜底。无其他系统级依赖。
